@@ -1,5 +1,5 @@
 {
-    "name": "TemplateFull",
+    "name": "LifeGameEx",
     "rootNamespace": "",
     "references": [
         "lilToon.Editor"

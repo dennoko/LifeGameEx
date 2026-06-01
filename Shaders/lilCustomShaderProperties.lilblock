@@ -1,16 +1,26 @@
 
         //----------------------------------------------------------------------------------------------------------------------
-        // Custom Properties
-        // ここに追加したプロパティに対応する HLSL 変数を custom.hlsl の
-        // LIL_CUSTOM_PROPERTIES / LIL_CUSTOM_TEXTURES に定義すること
-        //
-        // よく使うアトリビュート:
-        //   [lilVec3]       : xyz を Vector3 として表示（w は表示しない）
-        //   [lilVec3Float]  : xyz を Vector3, w を Float として表示
-        //   [lilEnum]       : 整数をドロップダウンで表示  例: [lilEnum] _Mode ("Mode|A|B|C", Int) = 0
-        //   [lilToggle]     : 0/1 をトグルで表示
-        //   [NoScaleOffset] : テクスチャのタイリング・オフセット欄を非表示
-        //   [Normal]        : テクスチャを法線マップとして扱う
-        //   [HDR]           : カラーをHDR入力として扱う
-        //
-        //_CustomVariable ("Custom Variable", Float) = 0
+        // LifeGame Extension Properties
+        // 対応する HLSL 変数は custom.hlsl の LIL_CUSTOM_PROPERTIES / LIL_CUSTOM_TEXTURES に定義済み
+
+        // === Main Toggle ===
+        [lilToggle]     _LG_Enable              ("Enable LifeGame", Int) = 0
+
+        // === Simulation Texture ===
+        [NoScaleOffset] _LG_SimTex              ("Simulation Texture (CRT)", 2D) = "black" {}
+
+        // === Mask ===
+        [lilEnum]       _LG_MaskSource          ("Mask Source|Texture|Vertex Color", Int) = 0
+        [NoScaleOffset] _LG_Mask                ("Mask Texture", 2D) = "white" {}
+
+        // === Main Color Blend ===
+        [lilEnum]       _LG_BlendMode           ("Blend Mode|Normal|Multiply|Add", Int) = 0
+                        _LG_CellColor           ("Cell Color", Color) = (1,1,1,1)
+
+        // === Emission Option ===
+        [lilToggle]     _LG_EnableEmission      ("Enable Emission", Int) = 0
+        [HDR]           _LG_EmissionColor       ("Emission Color (HDR)", Color) = (1,1,1,1)
+
+        // === Cutout Option ===
+        [lilToggle]     _LG_EnableCutout        ("Enable Cutout", Int) = 0
+        [lilToggle]     _LG_CutoutInvert        ("Invert Cutout", Int) = 0
