@@ -38,7 +38,6 @@ Shader "Hidden/LifeGameEx/LifeGameSimulation"
             #pragma target 3.0
             #include "UnityCustomRenderTexture.cginc"
 
-            sampler2D _SelfTexture2D;
             float4    _SelfTexture2D_TexelSize; // xy = 1/width, 1/height
 
             sampler2D _InitTex;
